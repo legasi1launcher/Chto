@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Мои файлы | Красивый хостинг на GitHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: #0b0c10;
+            color: #e5e9f0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Звёздный фон */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, #1a1f2e, #0a0c15);
+            z-index: -2;
+        }
+
+        .stars-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 20px 40px, #fff, rgba(0,0,0,0)),
+                              radial-gradient(1px 1px at 70px 130px, #ddd, rgba(0,0,0,0));
+            background-size: 80px 80px, 120px 120px;
+            background-repeat: repeat;
+            opacity: 0.2;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #8ab4f8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8f9bb3;
+            margin-top: 0.5rem;
+        }
+
+        .hero {
+            background: rgba(30, 34, 48, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(138, 180, 248, 0.2);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 1.8rem;
+            color: #cfd7e6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary, .btn-outline {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            font-weight: 600;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #3a6ea5;
+            color: white;
+            box-shadow: 0 4px 12px rgba(58,110,165,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #2c5a8c;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: #d9e2ff;
+            border: 1px solid rgba(138,180,248,0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(138,180,248,0.2);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #8ab4f8;
+            color: #8ab4f8;
+            margin-top: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: rgba(138,180,248,0.1);
+            transform: scale(0.98);
+        }
+
+        .files-section {
+            margin: 3rem 0;
+        }
+
+        .files-section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.3px;
+            border-left: 5px solid #3a6ea5;
+            padding-left: 1rem;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .file-card {
+            background: rgba(22, 26, 40, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(138,180,248,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .file-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(138,180,248,0.5);
+            background: rgba(28, 33, 51, 0.9);
+            box-shadow: 0 20px 30px -12px black;
+        }
+
+        .file-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .file-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            word-break: break-word;
+            margin-bottom: 0.4rem;
+        }
+
+        .file-desc {
+            font-size: 0.85rem;
+            color: #9aa4bf;
+            margin: 0.5rem 0 1rem;
+            flex-grow: 1;
+        }
+
+        .file-size {
+            font-size: 0.7rem;
+            font-family: monospace;
+            background: #0f1119;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            width: fit-content;
+            margin-bottom: 1rem;
+        }
+
+        .download-btn {
+            background: #2a3f5e;
+            border: none;
+            color: white;
+            padding: 0.7rem 0;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .download-btn:hover {
+            background: #3e6b9e;
+        }
+
+        .info-block {
+            background: rgba(0,0,0,0.3);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            border: 1px dashed #4a5a7a;
+        }
+
+        .info-block h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.7rem;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-primary, .btn-secondary {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="stars-bg"></div>
+
+<div class="container">
+    <header>
+        <h1>📁 Мой файловый архив</h1>
+        <p class="subtitle">Красиво, удобно, всё под рукой</p>
+    </header>
+
+    <div class="hero">
+        <p>Здесь вы можете скачать мои проекты, документы и любые другие файлы.<br>
+            Кнопки добавляются автоматически — редактируйте список в одном месте.</p>
+        <div class="button-group">
+            <button class="btn-primary" id="infoBtn">✨ Как добавить файл</button>
+            <a href="#files-section" class="btn-secondary">📂 Перейти к файлам</a>
+        </div>
+    </div>
+
+    <section id="files-section" class="files-section">
+        <h2>📦 Доступные файлы</h2>
+        <div class="files-grid" id="filesGrid">
+            <div class="loader">Загрузка...</div>
+        </div>
+    </section>
+
+    <div class="info-block">
+        <h3>🔐 Безопасно и бесплатно</h3>
+        <p>Все файлы хранятся в этом же репозитории GitHub. Вы можете добавлять новые или обновлять существующие — достаточно сделать коммит. Страница обновится автоматически (через 1–2 минуты).</p>
+        <button class="btn-outline" id="copyRepoBtn">Скопировать ссылку на репозиторий</button>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // ★★★★★  НАСТРОЙКА ВАШИХ ФАЙЛОВ ★★★★★
+    // ============================================================
+    // Добавляйте сюда свои файлы. Каждый объект - один файл.
+    // Путь к файлу указывайте относительно этой страницы.
+    // Пример: если положили файл "доклад.pdf" в папку "files",
+    // то url: "files/доклад.pdf"
+    // ============================================================
+
+    const myFiles = [
+        {
+            name: "Пример документа.pdf",
+            description: "Презентация проекта за апрель 2025",
+            size: "2.4 МБ",
+            icon: "📄",
+            url: "files/example.pdf"
+        },
+        {
+            name: "Моё фото.jpg",
+            description: "Фотография с мероприятия",
+            size: "1.1 МБ",
+            icon: "🖼️",
+            url: "files/photo.jpg"
+        },
+        {
+            name: "Архив проекта.zip",
+            description: "Исходники и документация",
+            size: "15.3 МБ",
+            icon: "🗂️",
+            url: "files/project.zip"
+        },
+        {
+            name: "Чек-лист.txt",
+            description: "Полезный текстовый файл",
+            size: "12 КБ",
+            icon: "📝",
+            url: "files/checklist.txt"
+        }
+        // ---- Добавляйте новые файлы по образцу, не забывая про запятую перед новым объектом ----
+    ];
+
+    // ========== ДАЛЬШЕ КОД ОТРИСОВКИ, НИЧЕГО МЕНЯТЬ НЕ НУЖНО ==========
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderFiles() {
+        const grid = document.getElementById('filesGrid');
+        if (!grid) return;
+
+        if (!myFiles || myFiles.length === 0) {
+            grid.innerHTML = '<div class="file-card" style="grid-column:1/-1; text-align:center;">📭 Пока нет файлов. Добавьте их в массив myFiles внутри HTML-файла.</div>';
+            return;
+        }
+
+        let html = '';
+        for (const file of myFiles) {
+            html += `
+                <div class="file-card">
+                    <div class="file-icon">${escapeHtml(file.icon || '📎')}</div>
+                    <div class="file-name">${escapeHtml(file.name)}</div>
+                    <div class="file-desc">${escapeHtml(file.description || '')}</div>
+                    ${file.size ? `<div class="file-size">${escapeHtml(file.size)}</div>` : ''}
+                    <a href="${escapeHtml(file.url)}" class="download-btn" ${file.url.includes('://') ? '' : 'download'}>⬇️ Скачать</a>
+                </div>
+            `;
+        }
+        grid.innerHTML = html;
+    }
+
+    // Кнопка "Как добавить файл"
+    document.getElementById('infoBtn')?.addEventListener('click', () => {
+        alert('🧩 Чтобы добавить свой файл:\n\n1. Положите файл в репозиторий (лучше в папку "files").\n2. Откройте этот HTML-файл, найдите в нём массив myFiles (чуть выше).\n3. Добавьте новый объект в массив (скопируйте фигурные скобки из примера).\n4. Сохраните изменения и сделайте git push.\n5. Через минуту сайт обновится.');
+    });
+
+    document.getElementById('copyRepoBtn')?.addEventListener('click', () => {
+        const repoUrl = window.location.origin + window.location.pathname.split('/').slice(0, -1).join('/');
+        navigator.clipboard.writeText(repoUrl).then(() => {
+            alert('Ссылка на текущий репозиторий скопирована!');
+        }).catch(() => alert('Не удалось скопировать вручную: ' + repoUrl));
+    });
+
+    renderFiles();
+</script>
+</body>
+</html>
